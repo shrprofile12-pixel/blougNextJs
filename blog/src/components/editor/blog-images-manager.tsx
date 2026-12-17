@@ -2,10 +2,11 @@
 
 import React, { useState } from "react"
 import { Trash2, ImagePlus, Crop } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ImageCropModal } from "@/components/editor/image-crop-modal"
+import { cn } from "@/lib/utils"
 
 export type ImagePosition = "top" | "center" | "bottom"
 
@@ -82,19 +83,22 @@ export function BlogImagesManager({ images, onChange }: BlogImagesManagerProps) 
           Blog Pictures ({images.length})
         </Label>
 
-        <Button type="button" variant="outline" size="sm" asChild>
-          <label className="cursor-pointer gap-2">
-            <ImagePlus className="h-4 w-4" />
-            Add Pictures
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={handleFilesSelected}
-              className="hidden"
-            />
-          </label>
-        </Button>
+        <label
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "cursor-pointer gap-2"
+          )}
+        >
+          <ImagePlus className="h-4 w-4" />
+          Add Pictures
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handleFilesSelected}
+            className="hidden"
+          />
+        </label>
       </div>
 
       {images.length === 0 ? (

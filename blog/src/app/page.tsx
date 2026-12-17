@@ -1,42 +1,63 @@
 import React from "react"
 
+import Footer from "@/components/Footer"
 import { EditorialHero } from "@/components/hero/editorial-hero"
+import { CategoryPostsSection } from "@/components/hero/category-posts-section"
 import type { HeroPostItem } from "@/components/hero/types"
 import { prisma } from "@/models/prisma"
 
 export const dynamic = "force-dynamic"
 
 export default async function HomePage() {
-  const posts = await prisma.post.findMany({
+  const allPostsRaw = await prisma.post.findMany({
     where: { published: true },
     orderBy: { createdAt: "desc" },
-    take: 7, // 1 featured story + up to 6 in Latest feed
     include: {
       category: true,
       author: { select: { name: true } },
     },
   })
 
-  const serializedPosts: HeroPostItem[] = posts.map((post) => ({
-    id: post.id,
-    title: post.title,
-    slug: post.slug,
-    content: post.content,
-    createdAt: post.createdAt.toISOString(),
-    categoryName: post.category?.name || "General",
-    categorySlug: post.category?.slug || "general",
-    authorName: post.author?.name || "admin",
-    images: Array.isArray(post.images)
-      ? (post.images as HeroPostItem["images"])
+  const posts: HeroPostItem[] = allPostsRaw.map((item) => ({
+    id: item.id,
+    title: item.title,
+    slug: item.slug,
+    content: item.content,
+    createdAt: item.createdAt.toISOString(),
+    categoryName: item.category?.name || "General",
+    categorySlug: (item.category?.slug || "general").toLowerCase(),
+    authorName: item.author?.name || "admin",
+    images: Array.isArray(item.images)
+      ? (item.images as HeroPostItem["images"])
       : [],
   }))
 
   return (
-    <div className="min-h-screen bg-background">
-  
+    <div className="min-h-screen bg-white text-zinc-900">
+     
+
       <main>
-        <EditorialHero posts={serializedPosts} />
+        <EditorialHero posts={posts} />
+
+        {/* PASS ANY CATEGORY NAME VIA PROP */}
+        <CategoryPostsSection category="Technology" posts={posts} />
+        <CategoryPostsSection
+          category="Food"
+          posts={posts}
+          accentColor="bg-amber-500"
+        />
+        <CategoryPostsSection
+          category="Sports"
+          posts={posts}
+          accentColor="bg-amber-500"
+        />
+        <CategoryPostsSection
+          category="Lifestyle"
+          posts={posts}
+          accentColor="bg-sky-600"
+        />
       </main>
+
     </div>
   )
 }

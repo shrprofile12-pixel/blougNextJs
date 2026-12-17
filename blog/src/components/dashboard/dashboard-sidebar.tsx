@@ -131,11 +131,12 @@ export function DashboardSidebar({
       <SidebarFooter className="border-t">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="View Front Blog">
-              <Link href="/blog">
-                <ExternalLink className="h-4 w-4" />
-                <span>View Front Blog</span>
-              </Link>
+            <SidebarMenuButton
+              tooltip="View Front Blog"
+              render={<Link href="/blog" />}
+            >
+              <ExternalLink className="h-4 w-4" />
+              <span>View Front Blog</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 

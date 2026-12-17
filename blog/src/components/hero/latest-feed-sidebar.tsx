@@ -27,7 +27,7 @@ export function LatestFeedSidebar({ posts }: LatestFeedSidebarProps) {
   return (
     <aside className="flex flex-col justify-between bg-white px-5 py-5 text-zinc-900 sm:px-6">
       <div>
-        <div className="mb-4 border-b border-zinc-200 pb-2.5">
+        <div className="mb-4 border-b border-zinc-500 pb-2.5">
           <h2 className="text-xl font-bold tracking-tight text-zinc-900">
             Latest
           </h2>
@@ -56,7 +56,7 @@ export function LatestFeedSidebar({ posts }: LatestFeedSidebarProps) {
 
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="relative mt-2 h-14 w-20 overflow-hidden rounded-md border border-zinc-200 bg-zinc-100"
+                      className="relative mt-2 h-14 w-20 overflow-hidden rounded-md border border-zinc-500 bg-zinc-100"
                     >
                       {thumbUrl ? (
                         <img
@@ -80,12 +80,12 @@ export function LatestFeedSidebar({ posts }: LatestFeedSidebarProps) {
                   <div className="min-w-0 flex-1 space-y-1 pt-0.5">
                     <Link
                       href={`/blog?category=${encodeURIComponent(post.categorySlug)}`}
-                      className="inline-block text-xs font-semibold text-sky-600 transition-colors hover:text-sky-700 hover:underline"
+                      className="inline-block text-xs font-semibold text-sky-600 transition-colors  hover:text-sky-700 hover:underline"
                     >
                       {post.categoryName}
                     </Link>
 
-                    <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-zinc-900 transition-colors hover:text-sky-600 sm:text-[15px]">
+                    <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-zinc-900  transition-colors hover:text-sky-600 sm:text-[15px]">
                       <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                     </h3>
                   </div>

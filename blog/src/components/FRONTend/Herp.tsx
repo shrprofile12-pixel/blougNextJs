@@ -3,7 +3,8 @@
 import React from "react"
 import Link from "next/link"
 import { Calendar, ArrowRight, ImageIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 export type BlogCardItem = {
   id: string
@@ -77,12 +78,13 @@ const Herp = ({ posts }: HerpProps) => {
           </h2>
         </div>
 
-        <Button asChild variant="outline">
-          <Link href="/blog" className="gap-2">
-            View All Blogs
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
+        <Link
+          href="/blog"
+          className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
+        >
+          View All Blogs
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
 
       {/* MAIN LAYOUT */}
