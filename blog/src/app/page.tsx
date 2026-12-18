@@ -1,5 +1,6 @@
 import React from "react"
 
+import Navbar from "@/components/FRONTend/Navbar"
 import Footer from "@/components/Footer"
 import { EditorialHero } from "@/components/hero/editorial-hero"
 import { CategoryPostsSection } from "@/components/hero/category-posts-section"
@@ -34,7 +35,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900">
-     
+      <Navbar />
 
       <main>
         <EditorialHero posts={posts} />
@@ -58,6 +59,7 @@ export default async function HomePage() {
         />
       </main>
 
+      <Footer />
     </div>
   )
 }
