@@ -64,7 +64,7 @@ export default function AdminLoginPage() {
 
   const resetForm = useForm<ResetPasswordInput>({
     resolver: zodResolver(resetPasswordSchema),
-    defaultValues: { otp: "", newPassword: "" },
+    defaultValues: { otp: "", newPassword: "", confirmPassword: "" },
   })
 
   const switchView = (nextView: AuthView, message = "", error = false) => {
@@ -148,6 +148,7 @@ export default function AdminLoginPage() {
             <CardContent className="space-y-4">
               {statusMessage && (
                 <p
+                  role="alert"
                   className={`rounded-md px-3 py-2 text-sm ${
                     isError
                       ? "bg-destructive/15 text-destructive"
@@ -251,6 +252,14 @@ export default function AdminLoginPage() {
                     placeholder="Enter new password"
                     error={resetForm.formState.errors.newPassword?.message}
                     {...resetForm.register("newPassword")}
+                  />
+
+                  <PasswordInput
+                    id="confirmPassword"
+                    label="Confirm Password"
+                    placeholder="Re-enter new password"
+                    error={resetForm.formState.errors.confirmPassword?.message}
+                    {...resetForm.register("confirmPassword")}
                   />
 
                   <Button

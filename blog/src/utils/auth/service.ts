@@ -1,4 +1,8 @@
-import type { LoginInput, ResetPasswordInput } from "./auth.schema"
+import type {
+  LoginInput,
+  ResetPasswordInput,
+  SignUpInput,
+} from "./schema"
 
 export interface ApiResponse {
   success: boolean
@@ -23,6 +27,19 @@ async function handleResponse(
 }
 
 export const authService = {
+  async signup(payload: SignUpInput): Promise<ApiResponse> {
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      return handleResponse(res, "Could not create account.")
+    } catch {
+      return { success: false, message: "Network error. Please try again." }
+    }
+  },
+
   async login(payload: LoginInput): Promise<ApiResponse> {
     try {
       const res = await fetch("/api/auth/login", {
