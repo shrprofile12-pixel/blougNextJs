@@ -22,6 +22,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { cn } from "@/lib/utils"
 
 type BlogDescriptionEditorProps = {
   value: string
@@ -42,7 +43,7 @@ export function BlogDescriptionEditor({
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: "text-blue-600 underline cursor-pointer",
+          class: "text-primary underline underline-offset-4 cursor-pointer",
         },
       }),
     ],
@@ -53,8 +54,18 @@ export function BlogDescriptionEditor({
     },
     editorProps: {
       attributes: {
-        class:
-          "min-h-[220px] w-full rounded-b-lg border border-t-0 border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:outline-none [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mb-1.5 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-2 [&_blockquote]:border-l-4 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:italic [&_blockquote]:my-2 [&_code]:bg-gray-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_mark]:bg-yellow-200 [&_mark]:px-1 [&_mark]:rounded-xs",
+        class: cn(
+          "min-h-[220px] w-full rounded-b-md border border-t-0 border-input bg-background px-4 py-3 text-sm text-foreground",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "[&_h1]:mb-2 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h1]:text-foreground",
+          "[&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground",
+          "[&_h3]:mb-1.5 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-foreground",
+          "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-foreground",
+          "[&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:text-foreground",
+          "[&_blockquote]:my-2 [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:italic [&_blockquote]:text-muted-foreground",
+          "[&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:text-foreground",
+          "[&_mark]:rounded-xs [&_mark]:bg-amber-200/80 [&_mark]:px-1 [&_mark]:text-foreground"
+        ),
       },
     },
   })
@@ -74,7 +85,12 @@ export function BlogDescriptionEditor({
       editor.chain().focus().unsetLink().run()
       return
     }
-    editor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run()
+    editor
+      .chain()
+      .focus()
+      .extendMarkRange("link")
+      .setLink({ href: url.trim() })
+      .run()
   }
 
   const getBlockType = () => {
@@ -102,17 +118,17 @@ export function BlogDescriptionEditor({
 
   return (
     <div className="w-full space-y-2">
-      <Label className="text-sm font-medium text-gray-800">
-        Description <span className="text-red-500">*</span>
+      <Label className="text-sm font-medium text-foreground">
+        Description <span className="text-destructive">*</span>
       </Label>
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 rounded-t-lg border border-gray-200 bg-white px-2.5 py-2">
+      <div className="flex flex-wrap items-center gap-1 rounded-t-md border border-input bg-muted/40 px-2.5 py-2">
         <select
           aria-label="Text style"
           value={getBlockType()}
           onChange={(e) => handleBlockTypeChange(e.target.value)}
-          className="h-8 rounded-md border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-700 focus:outline-none"
+          className="h-8 rounded-md border border-input bg-background px-2.5 text-xs font-medium text-foreground shadow-xs focus:ring-2 focus:ring-ring focus:outline-none"
         >
           <option value="paragraph">Paragraph</option>
           <option value="h1">Heading 1</option>
@@ -120,13 +136,16 @@ export function BlogDescriptionEditor({
           <option value="h3">Heading 3</option>
         </select>
 
-        <div className="mx-1 h-5 w-[1px] bg-gray-200" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         <Button
           type="button"
           size="icon"
           variant={editor.isActive("bold") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("bold") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleBold().run()}
           aria-label="Bold"
         >
@@ -137,7 +156,10 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("italic") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("italic") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleItalic().run()}
           aria-label="Italic"
         >
@@ -148,7 +170,10 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("underline") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("underline") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleUnderline().run()}
           aria-label="Underline"
         >
@@ -159,7 +184,10 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("strike") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("strike") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleStrike().run()}
           aria-label="Strikethrough"
         >
@@ -170,7 +198,10 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("highlight") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("highlight") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleHighlight().run()}
           aria-label="Highlight"
         >
@@ -181,20 +212,26 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("code") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("code") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleCode().run()}
           aria-label="Inline Code"
         >
           <Code className="h-4 w-4" />
         </Button>
 
-        <div className="mx-1 h-5 w-[1px] bg-gray-200" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         <Button
           type="button"
           size="icon"
           variant={editor.isActive("bulletList") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("bulletList") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           aria-label="Bullet List"
         >
@@ -205,7 +242,10 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("orderedList") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("orderedList") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           aria-label="Numbered List"
         >
@@ -216,7 +256,10 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("blockquote") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("blockquote") && "bg-accent text-accent-foreground"
+          )}
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
           aria-label="Quote"
         >
@@ -227,20 +270,23 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant={editor.isActive("link") ? "secondary" : "ghost"}
-          className="h-8 w-8"
+          className={cn(
+            "h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground",
+            editor.isActive("link") && "bg-accent text-accent-foreground"
+          )}
           onClick={handleSetLink}
           aria-label="Insert Link"
         >
           <LinkIcon className="h-4 w-4" />
         </Button>
 
-        <div className="mx-1 h-5 w-[1px] bg-gray-200" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         <Button
           type="button"
           size="icon"
           variant="ghost"
-          className="h-8 w-8"
+          className="h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground"
           onClick={() => editor.chain().focus().undo().run()}
           disabled={!editor.can().undo()}
           aria-label="Undo"
@@ -252,7 +298,7 @@ export function BlogDescriptionEditor({
           type="button"
           size="icon"
           variant="ghost"
-          className="h-8 w-8"
+          className="h-8 w-8 text-foreground hover:bg-accent hover:text-accent-foreground"
           onClick={() => editor.chain().focus().redo().run()}
           disabled={!editor.can().redo()}
           aria-label="Redo"
@@ -264,7 +310,7 @@ export function BlogDescriptionEditor({
       {/* Editable Content Area */}
       <EditorContent editor={editor} />
 
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   )
 }
